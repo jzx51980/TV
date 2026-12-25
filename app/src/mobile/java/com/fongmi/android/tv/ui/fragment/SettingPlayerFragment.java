@@ -13,6 +13,7 @@ import com.fongmi.android.tv.databinding.FragmentSettingPlayerBinding;
 import com.fongmi.android.tv.impl.BufferListener;
 import com.fongmi.android.tv.impl.UaListener;
 import com.fongmi.android.tv.player.mpv.MpvUtil;
+import com.fongmi.android.tv.setting.LiveTimeoutSetting;
 import com.fongmi.android.tv.setting.PlayerSetting;
 import com.fongmi.android.tv.setting.Setting;
 import com.fongmi.android.tv.ui.activity.HomeActivity;
@@ -44,6 +45,7 @@ public class SettingPlayerFragment extends BaseFragment implements UaListener, B
         updateEngine();
         mBinding.adblockText.setText(Setting.getSwitch(Setting.isAdblock()));
         mBinding.bufferText.setText(String.valueOf(PlayerSetting.getBuffer()));
+        updateLiveTimeout();
         mBinding.backgroundText.setText((background = ResUtil.getStringArray(R.array.select_background))[PlayerSetting.getBackground()]);
     }
 
@@ -55,6 +57,7 @@ public class SettingPlayerFragment extends BaseFragment implements UaListener, B
         mBinding.mpvConf.setOnClickListener(this::onMpvConf);
         mBinding.background.setOnClickListener(this::onBackground);
         mBinding.buffer.setOnClickListener(this::onBuffer);
+        mBinding.liveTimeout.setOnClickListener(this::onLiveTimeout);
         mBinding.preload.setOnClickListener(this::onPreload);
         mBinding.danmaku.setOnClickListener(this::onDanmaku);
         mBinding.subtitleServices.setOnClickListener(this::onSubtitleServices);
@@ -87,6 +90,23 @@ public class SettingPlayerFragment extends BaseFragment implements UaListener, B
 
     private void onBuffer(View view) {
         BufferDialog.show(this);
+    }
+
+    private void updateLiveTimeout() {
+        String[] entries = getResources().getStringArray(R.array.live_timeout_entries);
+        int current = LiveTimeoutSetting.getSeconds() == 5 ? 0 : LiveTimeoutSetting.getSeconds() == 10 ? 1 : 2;
+        mBinding.liveTimeoutText.setText(entries[current]);
+    }
+
+    private void onLiveTimeout(View view) {
+        String[] entries = getResources().getStringArray(R.array.live_timeout_entries);
+        int current = LiveTimeoutSetting.getSeconds() == 5 ? 0 : LiveTimeoutSetting.getSeconds() == 10 ? 1 : 2;
+        new MaterialAlertDialogBuilder(requireActivity()).setTitle(R.string.player_live_timeout)
+                .setSingleChoiceItems(entries, current, (dialog, which) -> {
+                    LiveTimeoutSetting.putSeconds(new int[]{5, 10, 15}[which]);
+                    updateLiveTimeout();
+                    dialog.dismiss();
+                }).show();
     }
 
     @Override

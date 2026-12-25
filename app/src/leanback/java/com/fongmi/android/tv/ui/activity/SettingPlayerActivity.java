@@ -12,6 +12,7 @@ import com.fongmi.android.tv.databinding.ActivitySettingPlayerBinding;
 import com.fongmi.android.tv.impl.BufferListener;
 import com.fongmi.android.tv.impl.UaListener;
 import com.fongmi.android.tv.player.mpv.MpvUtil;
+import com.fongmi.android.tv.setting.LiveTimeoutSetting;
 import com.fongmi.android.tv.setting.PlayerSetting;
 import com.fongmi.android.tv.setting.Setting;
 import com.fongmi.android.tv.ui.base.BaseActivity;
@@ -41,6 +42,7 @@ public class SettingPlayerActivity extends BaseActivity implements UaListener, B
         mBinding.engine.requestFocus();
         mBinding.adblockText.setText(Setting.getSwitch(Setting.isAdblock()));
         mBinding.bufferText.setText(String.valueOf(PlayerSetting.getBuffer()));
+        updateLiveTimeout();
         mBinding.backgroundText.setText(Setting.getSwitch(PlayerSetting.isBackgroundOn()));
     }
 
@@ -52,6 +54,7 @@ public class SettingPlayerActivity extends BaseActivity implements UaListener, B
         mBinding.mpvConf.setOnClickListener(this::onMpvConf);
         mBinding.background.setOnClickListener(this::onBackground);
         mBinding.buffer.setOnClickListener(this::onBuffer);
+        mBinding.liveTimeout.setOnClickListener(this::onLiveTimeout);
         mBinding.preload.setOnClickListener(this::onPreloadSetting);
         mBinding.danmaku.setOnClickListener(this::onDanmaku);
         mBinding.subtitleServices.setOnClickListener(this::onSubtitleServices);
@@ -72,7 +75,8 @@ public class SettingPlayerActivity extends BaseActivity implements UaListener, B
         int nextFocusDownId = exo ? R.id.buffer : R.id.ua;
         mBinding.adblock.setNextFocusDownId(nextFocusDownId);
         mBinding.background.setNextFocusDownId(nextFocusDownId);
-        mBinding.ua.setNextFocusUpId(exo ? R.id.buffer : R.id.adblock);
+        mBinding.liveTimeout.setVisibility(exo ? View.VISIBLE : View.GONE);
+        mBinding.ua.setNextFocusUpId(exo ? R.id.liveTimeout : R.id.adblock);
     }
 
     private void setEngine(View view) {
@@ -94,6 +98,24 @@ public class SettingPlayerActivity extends BaseActivity implements UaListener, B
 
     private void onBuffer(View view) {
         BufferDialog.show(this);
+    }
+
+    private void updateLiveTimeout() {
+        String[] entries = getResources().getStringArray(R.array.live_timeout_entries);
+        int current = LiveTimeoutSetting.getSeconds() == 5 ? 0 : LiveTimeoutSetting.getSeconds() == 10 ? 1 : 2;
+        mBinding.liveTimeoutText.setText(entries[current]);
+    }
+
+    private void onLiveTimeout(View view) {
+        String[] entries = getResources().getStringArray(R.array.live_timeout_entries);
+        int current = LiveTimeoutSetting.getSeconds() == 5 ? 0 : LiveTimeoutSetting.getSeconds() == 10 ? 1 : 2;
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.player_live_timeout)
+                .setSingleChoiceItems(entries, current, (dialog, which) -> {
+                    LiveTimeoutSetting.putSeconds(new int[]{5, 10, 15}[which]);
+                    updateLiveTimeout();
+                    dialog.dismiss();
+                }).show();
     }
 
     @Override

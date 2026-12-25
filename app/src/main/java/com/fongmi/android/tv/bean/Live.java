@@ -241,7 +241,7 @@ public class Live {
     }
 
     public long getTimeout() {
-        return timeout == null ? Constant.TIMEOUT_PLAY : TimeUnit.SECONDS.toMillis(Math.max(timeout, 1));
+        return com.fongmi.android.tv.setting.LiveTimeoutSetting.getTimeout();
     }
 
     public Map<String, String> getHeader() {

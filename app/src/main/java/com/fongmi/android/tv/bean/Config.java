@@ -22,6 +22,9 @@ import java.util.List;
 @Entity(indices = @Index(value = {"url", "type"}, unique = true))
 public class Config {
 
+    public static final String DEFAULT_URL = "https://z-9.cc/app/api.json";
+    public static final String DEFAULT_NAME = "刀刀影视";
+
     @PrimaryKey(autoGenerate = true)
     @SerializedName("id")
     private int id;
@@ -91,14 +94,14 @@ public class Config {
 
     public static Config vod() {
         Config item = AppDatabase.get().getConfigDao().findOne(0);
-        return item == null ? create(0) : item;
+        return item == null ? create(0, DEFAULT_URL, DEFAULT_NAME) : item;
     }
 
     public static Config live() {
         String url = Prefers.getString("config_1");
         Config item = TextUtils.isEmpty(url) ? null : AppDatabase.get().getConfigDao().find(url, 1);
         if (item == null) item = AppDatabase.get().getConfigDao().findOne(1);
-        return item == null ? create(1) : item;
+        return item == null ? create(1, DEFAULT_URL, DEFAULT_NAME) : item;
     }
 
     public static Config wall() {

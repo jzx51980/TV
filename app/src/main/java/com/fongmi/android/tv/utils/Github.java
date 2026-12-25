@@ -5,7 +5,8 @@ import org.json.JSONObject;
 
 public class Github {
 
-    private static final String REPO = "FongMi/Release";
+    // 定制版更新源：指向自有 Release 仓库，避免误装上游官方包
+    private static final String REPO = "jzx51980/TV-Release";
 
     public static String getReleases() {
         return "https://api.github.com/repos/" + REPO + "/releases?per_page=100";
@@ -35,7 +36,7 @@ public class Github {
 
     private static int[] version(String tag) {
         String[] parts = (tag.startsWith("v") ? tag.substring(1) : tag).split("\\.", -1);
-        if (parts.length != 3) return null;
+        if (parts.length < 2 || parts.length > 3) return null;
         int[] version = new int[3];
         try {
             for (int i = 0; i < parts.length; i++) {
@@ -76,10 +77,14 @@ public class Github {
     public static JSONObject getAsset(JSONObject release, String name) {
         JSONArray assets = release.optJSONArray("assets");
         if (assets == null) return null;
+        JSONObject fallback = null;
         for (int i = 0; i < assets.length(); i++) {
             JSONObject asset = assets.optJSONObject(i);
-            if (asset != null && name.equals(asset.optString("name")) && "uploaded".equals(asset.optString("state"))) return asset;
+            if (asset == null || !"uploaded".equals(asset.optString("state"))) continue;
+            String fileName = asset.optString("name");
+            if (name.equals(fileName)) return asset;
+            if (fallback == null && fileName.endsWith("-" + name)) fallback = asset;
         }
-        return null;
+        return fallback;
     }
 }

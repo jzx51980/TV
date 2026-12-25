@@ -1,7 +1,7 @@
 <resources xmlns:xliff="http://schemas.android.com/apk/res-auto">
 
     <!-- App -->
-    <string name="app_name">TV</string>
+    <string name="app_name">影视直播</string>
 
     <!-- Live -->
     <string name="epg_today">Today</string>
@@ -741,4 +741,5 @@
     <string name="content_translation_ocr_korean">Korean</string>
     <string name="content_translation_ocr_progress">Recognizing subtitles %1$d</string>
 
+    <string name="player_live_timeout">Line timeout</string>
 </resources>

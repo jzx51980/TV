@@ -1,7 +1,7 @@
 <resources xmlns:xliff="http://schemas.android.com/apk/res-auto">
 
     <!-- App -->
-    <string name="app_name">影視</string>
+    <string name="app_name">影视直播</string>
 
     <!-- Live -->
     <string name="epg_today">今天</string>
@@ -704,4 +704,5 @@
     <string name="content_translation_ocr_korean">韓文</string>
     <string name="content_translation_ocr_progress">正在辨識字幕 %1$d</string>
 
+    <string name="player_live_timeout">線路超時</string>
 </resources>

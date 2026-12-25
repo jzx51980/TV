@@ -20,8 +20,8 @@ android {
         applicationId "com.fm.ys.yszb"
         minSdk libs.versions.minSdk.get().toInteger()
         targetSdk libs.versions.targetSdk.get().toInteger()
-        versionCode 261228
-        versionName "26.1225"
+        versionCode 261226
+        versionName "26.1226"
         manifestPlaceholders.runtimeCatalog = providers.gradleProperty('tvRuntimeCatalog').getOrElse('https://github.com/FongMi/Release/releases/download/module/catalog.json')
         javaCompileOptions {
             annotationProcessorOptions {

@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CHECKS = [
     ("app/build.gradle", 'applicationId "com.fm.ys.yszb"'),
-    ("app/build.gradle", 'versionName "26.1225"'),
+    ("app/build.gradle", 'versionName "26.1226"'),
     ("app/src/main/java/com/fongmi/android/tv/bean/Config.java", 'DEFAULT_URL = "https://z-9.cc/app/api.json"'),
     ("app/src/main/java/com/fongmi/android/tv/bean/Live.java", "LiveTimeoutSetting.getTimeout()"),
     ("app/src/main/java/com/fongmi/android/tv/utils/Github.java", 'REPO = "jzx51980/TV-Release"'),
